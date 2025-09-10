@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css?family=Lato&display=swap');
+
+:root {
+  --box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #fefaf1; /* light beige */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Lato', sans-serif;
+}
+
+.container {
+  margin: 30px auto;
+  width: 350px;
+}
+
+h1 {
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+h3 {
+  border-bottom: 1px solid #bbb;
+  padding-bottom: 10px;
+  margin: 40px 0 10px;
+}
+
+h4 {
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* Income-Expense container */
+.inc-exp-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px; /* spacing between income & expense cards */
+  margin: 20px 0;
+}
+
+/* Shared box style */
+.inc-exp-container > div {
+  flex: 1;
+  text-align: center;
+  padding: 20px;
+  border-radius: 12px;
+  font-weight: bold;
+  box-shadow: var(--box-shadow);
+  transition: 0.3s ease;
+}
+
+/* Income box (whole box green) */
+.inc-exp-container > div.income {
+  background-color: #84f6b4; /* pastel green */
+  color: rgb(3, 42, 18);
+}
+
+/* Expense box (whole box red) */
+.inc-exp-container > div.expense {
+  background-color: #ed8f84; /* pastel red */
+  color: rgb(35, 2, 2);
+}
+
+/* Hover effect for boxes */
+.inc-exp-container > div:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Remove background from money since box is colored */
+.money.plus,
+.money.minus {
+  background: none;
+}
+
+/* Money text styling */
+.money {
+  font-size: 20px;
+  letter-spacing: 1px;
+  margin: 5px 0;
+}
+
+/* Form labels */
+label {
+  display: block;
+  margin: 8px 0 5px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #444; /* darker gray */
+}
+
+/* Input fields */
+input[type='text'],
+input[type='number'] {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  display: block;
+  font-size: 16px;
+  padding: 12px;
+  width: 100%;
+  transition: 0.3s ease;
+  background-color: #fff;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+}
+
+input[type='text']:focus,
+input[type='number']:focus {
+  border-color: #6c63ff; /* purple border on focus */
+  outline: none;
+  box-shadow: 0 0 5px rgba(108, 99, 255, 0.5);
+}
+
+/* Space between form fields */
+form > div {
+  margin-bottom: 15px;
+}
+
+/* Add Transaction Button */
+.btn {
+  cursor: pointer;
+  background: linear-gradient(135deg, #1694e8, #6c63ff);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+  color: #fff;
+  border: 0;
+  font-size: 16px;
+  margin: 10px 0 30px;
+  padding: 14px;
+  border-radius: 10px;
+  width: 100%;
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  opacity: 0.95;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn:focus,
+.delete-btn:focus {
+  outline: 0;
+}
+
+/* Transaction List */
+.list {
+  list-style-type: none;
+  padding: 0;
+  margin-bottom: 40px;
+}
+
+.list li {
+  background-color: #fff;
+  box-shadow: var(--box-shadow);
+  color: #333;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 6px;
+  transition: 0.3s ease;
+}
+
+/* Income transaction */
+.list li.plus {
+  border-right: 5px solid #2ecc71;
+  background-color: #e9f9f0; /* light green tint */
+}
+
+/* Expense transaction */
+.list li.minus {
+  border-right: 5px solid #c0392b;
+  background-color: #fdecea; /* light red tint */
+}
+
+/* Delete Button */
+.delete-btn {
+  cursor: pointer;
+  background-color: #e74c3c;
+  border: 0;
+  color: #fff;
+  font-size: 20px;
+  line-height: 20px;
+  padding: 2px 5px;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(-100%, -50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 4px;
+}
+
+.list li:hover .delete-btn {
+  opacity: 1;
+}
+
+@media (max-width: 320px) {
+  .container {
+    width: 300px;
+  }
+}
